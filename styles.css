@@ -275,15 +275,18 @@ h3 {
   backdrop-filter: blur(12px);
 }
 
-.hero-card {
+.hero-photo {
   position: relative;
-  padding: 2rem;
+  display: grid;
+  place-items: center;
+  padding: 1.4rem;
   border: 1px solid rgba(255, 255, 255, 0.78);
   border-radius: 38px;
   background:
     linear-gradient(180deg, rgba(255, 253, 249, 0.96), rgba(255, 250, 243, 0.86));
   box-shadow: var(--shadow);
   overflow: hidden;
+  min-height: 420px;
 }
 
 .shape {
@@ -307,24 +310,59 @@ h3 {
   background: rgba(240, 216, 197, 0.82);
 }
 
-.card-label {
+.photo-frame {
   position: relative;
-  margin: 0 0 1rem;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: min(100%, 360px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    linear-gradient(160deg, rgba(216, 232, 223, 0.42), rgba(220, 232, 239, 0.55)),
+    rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(73, 92, 99, 0.1);
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgba(78, 92, 98, 0.12);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+}
+
+.photo-placeholder {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+  padding: 2.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.photo-placeholder p {
+  max-width: 16ch;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.photo-badge {
+  display: inline-flex;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(73, 92, 99, 0.12);
   font-size: 0.9rem;
   font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--accent-deep);
-}
-
-.highlights {
-  position: relative;
-  margin: 0;
-  padding-left: 1.2rem;
-}
-
-.highlights li + li {
-  margin-top: 0.8rem;
 }
 
 .section-heading {
@@ -536,12 +574,20 @@ h3 {
     padding: 4rem 0;
   }
 
-  .hero-card,
+  .hero-photo,
   .about-card,
   .details-card,
   .contact-card,
   .project-content {
     padding: 1.2rem;
+  }
+
+  .hero-photo {
+    min-height: 320px;
+  }
+
+  .photo-frame {
+    width: min(100%, 290px);
   }
 
   .button {
