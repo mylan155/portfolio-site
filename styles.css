@@ -383,12 +383,19 @@ h3 {
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 10;
-  padding: 1rem;
   background:
     linear-gradient(135deg, rgba(216, 232, 223, 0.9), rgba(220, 232, 239, 0.88));
   border-bottom: 1px solid var(--line);
   color: #3f5a50;
   font-weight: 700;
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .future-card .project-image {
