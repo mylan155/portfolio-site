@@ -1,79 +1,60 @@
-# Personal Portfolio Site
+# Mylan Gardner Portfolio
 
-A simple personal portfolio website built with only HTML and CSS, ready for GitHub Pages.
+A personal portfolio website built with HTML and CSS and deployed using GitHub Pages.
 
-## Files
+Live site: [mylan155.github.io/portfolio-site](https://mylan155.github.io/portfolio-site/)
 
-- `index.html`: Main one-page site with Home, About, Projects, and Contact sections
-- `styles.css`: All styling, layout, colors, and responsive behavior
-- `assets/`: Put project screenshots, headshots, or other images here
+## Overview
 
-## How To Edit
+This repository contains the source code for my personal portfolio website. It serves as a central place to showcase my projects, writing, interests, and ways to get in touch. The site is designed to be lightweight, responsive, and easy to navigate on both desktop and mobile devices.
 
-Open [index.html](/Users/mylangardner/Documents/Coding/portfolio-site/index.html) and replace the placeholder content:
+## Features
 
-- Change `Your Name` in the navigation, page title, and footer
-- Update the intro paragraph in the Home section
-- Replace the About section text with your real bio
-- Edit each project card with your real descriptions, skills, and links
-- Replace the Contact section placeholders with your email, GitHub, and LinkedIn
+- Responsive one-page layout
+- Custom typography with Google Fonts
+- Smooth scrolling navigation
+- Hero, About, Projects, and Contact sections
+- Project cards with screenshots and external links
+- Accessible touches like a skip link, semantic HTML and clear focus states
+- Static deployment through GitHub Pages
 
-The HTML includes comments like `<!-- Replace this text with your actual bio -->` to show exactly where to edit.
+## Built With
 
-## Adding Images
+- HTML5
+- CSS3
+- GitHub Pages
 
-Put image files inside the `assets/` folder, then update each project card in `index.html`.
+## Project Structure
 
-Example:
-
-```html
-<div class="project-image" aria-hidden="true">
-  <span>Add project image</span>
-</div>
+```text
+.
+├── index.html
+├── styles.css
+├── README.md
+└── assets/
+    ├── hero-photo.png
+    ├── short-story-finalist.webp
+    ├── when-the-past-rules-the-present.png
+    └── ap-world-study-site.png
 ```
 
-You can replace that block with:
+## Local Development
 
-```html
-<div class="project-image">
-  <img src="assets/project-screenshot.jpg" alt="Screenshot of the project" />
-</div>
-```
+Because this is a static site, there is no build step or package manager setup required.
 
-## Local Preview
-
-Because this is a static site, you can preview it by opening `index.html` in a browser.
-
-If you want to use a local server instead, one simple option is:
+Open `index.html` directly in a browser, or run a simple local server:
 
 ```bash
 python3 -m http.server
 ```
 
-Then visit `http://localhost:8000`.
+Then visit [http://localhost:8000](http://localhost:8000).
 
-## Deploying To GitHub Pages
+## Deployment
 
-1. Push this repository to GitHub.
-2. Open the repository on GitHub.
-3. Go to `Settings`.
-4. Click `Pages` in the sidebar.
-5. Under `Build and deployment`, choose:
-   - `Source`: `Deploy from a branch`
-   - `Branch`: `main` (or your default branch)
-   - `Folder`: `/ (root)`
-6. Save the settings.
-7. Wait a minute or two for the site to publish.
+The site is deployed using GitHub Pages. Any changes pushed to the main branch are automatically published to the live site.
 
-Your site will usually appear at:
+## Contact
 
-```text
-https://yourusername.github.io/repository-name/
-```
-
-## Notes
-
-- No JavaScript is required for the current version.
-- Smooth scrolling is handled in CSS.
-- The layout is responsive for phones, tablets, and desktops.
-- Colors were chosen to keep contrast readable while still feeling soft and playful.
+- Email: [mylang@andrew.cmu.edu](mailto:mylang@andrew.cmu.edu)
+- GitHub: [github.com/mylan155](https://github.com/mylan155)
