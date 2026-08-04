@@ -75,7 +75,213 @@ a:hover {
 
 .page-shell {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
+}
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  --wash-one: rgba(216, 232, 223, 0.52);
+  --wash-two: rgba(220, 232, 239, 0.4);
+  --wash-three: rgba(240, 216, 197, 0.34);
+  --edge-one: rgba(120, 153, 141, 0.76);
+  --edge-two: rgba(240, 190, 156, 0.74);
+  --edge-three: rgba(169, 207, 224, 0.82);
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 68% 72%, var(--wash-three) 0 13%, transparent 42%),
+    radial-gradient(circle at 30% 34%, var(--wash-two) 0 18%, transparent 52%),
+    radial-gradient(circle at 48% 48%, rgba(255, 255, 255, 0.04) 0 28%, var(--wash-one) 70%, var(--wash-two) 100%);
+  box-shadow:
+    inset 0.3rem 0.15rem 0.8rem rgba(255, 255, 255, 0.3),
+    inset -0.35rem -0.4rem 0.85rem rgba(120, 153, 141, 0.2),
+    0 0.4rem 1.2rem rgba(78, 92, 98, 0.06);
+  opacity: var(--bubble-opacity, 0.74);
+  scale: 1;
+  transform: translate3d(var(--shift-x, 0), var(--shift-y, 0), 0);
+  animation: bubble-breathe var(--breath-duration, 7s) ease-in-out var(--breath-delay, 0s) infinite;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, scale;
+}
+
+@keyframes bubble-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: var(--breath-scale, 1.075);
+  }
+}
+
+.bubble::before,
+.bubble::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+}
+
+.bubble::before {
+  inset: -1px;
+  background: conic-gradient(
+    from 210deg,
+    var(--edge-one),
+    rgba(255, 250, 243, 0.7),
+    var(--edge-two),
+    var(--edge-three),
+    var(--edge-one)
+  );
+  -webkit-mask: radial-gradient(circle, transparent 0 70%, #000 76% 100%);
+  mask: radial-gradient(circle, transparent 0 70%, #000 76% 100%);
+}
+
+.bubble::after {
+  inset: 7%;
+  background:
+    radial-gradient(ellipse at 29% 20%, rgba(255, 255, 255, 0.76) 0 7%, rgba(255, 255, 255, 0.34) 8% 13%, transparent 14%),
+    radial-gradient(ellipse at 74% 58%, rgba(255, 255, 255, 0.52) 0 6%, rgba(255, 255, 255, 0.16) 7% 13%, transparent 14%);
+}
+
+.bubble-peach {
+  --wash-one: rgba(240, 196, 164, 0.52);
+  --wash-two: rgba(247, 222, 196, 0.44);
+  --wash-three: rgba(174, 211, 226, 0.34);
+  --edge-one: rgba(232, 170, 128, 0.82);
+  --edge-two: rgba(169, 207, 224, 0.8);
+  --edge-three: rgba(149, 181, 169, 0.76);
+}
+
+.bubble-sky {
+  --wash-one: rgba(174, 211, 226, 0.54);
+  --wash-two: rgba(202, 226, 216, 0.42);
+  --wash-three: rgba(240, 196, 164, 0.32);
+  --edge-one: rgba(137, 190, 214, 0.86);
+  --edge-two: rgba(120, 153, 141, 0.76);
+  --edge-three: rgba(232, 170, 128, 0.68);
+}
+
+.bubble-cream {
+  --wash-one: rgba(248, 225, 199, 0.48);
+  --wash-two: rgba(207, 227, 218, 0.4);
+  --wash-three: rgba(176, 211, 226, 0.34);
+  --edge-one: rgba(238, 191, 157, 0.78);
+  --edge-two: rgba(120, 153, 141, 0.74);
+  --edge-three: rgba(143, 193, 215, 0.76);
+}
+
+.bubbles > .bubble:nth-child(1) {
+  --size: 4.25rem;
+  --breath-duration: 6.4s;
+  --breath-delay: -1.7s;
+  --breath-scale: 1.09;
+  top: 7.5rem;
+  right: 5%;
+}
+
+.bubbles > .bubble:nth-child(2) {
+  --size: 2.25rem;
+  --breath-duration: 7.8s;
+  --breath-delay: -5.2s;
+  --breath-scale: 1.12;
+  top: 24rem;
+  right: 38%;
+}
+
+.bubbles > .bubble:nth-child(3) {
+  --size: 5.5rem;
+  --bubble-opacity: 0.66;
+  --breath-duration: 8.6s;
+  --breath-delay: -3.4s;
+  --breath-scale: 1.065;
+  top: 38rem;
+  right: 1.5%;
+}
+
+.bubbles > .bubble:nth-child(4) {
+  --size: 3.5rem;
+  --breath-duration: 7.1s;
+  --breath-delay: -6.1s;
+  --breath-scale: 1.1;
+  top: 34%;
+  left: 1.25%;
+}
+
+.bubbles > .bubble:nth-child(5) {
+  --size: 2.75rem;
+  --breath-duration: 9.2s;
+  --breath-delay: -2.8s;
+  --breath-scale: 1.11;
+  top: 61%;
+  right: 1.5%;
+}
+
+.bubbles > .bubble:nth-child(6) {
+  --size: 4.5rem;
+  --bubble-opacity: 0.64;
+  --breath-duration: 7.5s;
+  --breath-delay: -4.6s;
+  --breath-scale: 1.075;
+  top: 78%;
+  left: 1%;
+}
+
+.bubbles > .bubble:nth-child(7) {
+  --size: 2.6rem;
+  --bubble-opacity: 0.62;
+  --breath-duration: 8.1s;
+  --breath-delay: -0.9s;
+  --breath-scale: 1.115;
+  top: 24%;
+  right: 7%;
+}
+
+.bubbles > .bubble:nth-child(8) {
+  --size: 3.8rem;
+  --bubble-opacity: 0.6;
+  --breath-duration: 6.8s;
+  --breath-delay: -5.7s;
+  --breath-scale: 1.085;
+  top: 48%;
+  left: 2.5%;
+}
+
+.bubbles > .bubble:nth-child(9) {
+  --size: 2.4rem;
+  --bubble-opacity: 0.68;
+  --breath-duration: 8.9s;
+  --breath-delay: -3.9s;
+  --breath-scale: 1.12;
+  top: 69%;
+  right: 7%;
+}
+
+.bubbles > .bubble:nth-child(10) {
+  --size: 3.6rem;
+  --bubble-opacity: 0.58;
+  --breath-duration: 7.3s;
+  --breath-delay: -2.2s;
+  --breath-scale: 1.09;
+  top: 90%;
+  right: 4%;
+}
+
+.site-header,
+.section,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 .page-shell::before,
@@ -288,16 +494,34 @@ h3 {
   min-height: 420px;
 }
 
+.hero-portrait {
+  position: relative;
+  width: min(100%, 360px);
+}
+
 .photo-frame {
   position: relative;
   display: flex;
   align-items: stretch;
   justify-content: center;
-  width: min(100%, 360px);
+  width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 18px 36px rgba(78, 92, 98, 0.12);
+}
+
+.bubble.hero-bubble {
+  --size: 6.5rem;
+  --bubble-opacity: 0.78;
+  --breath-duration: 8.3s;
+  --breath-delay: -4.1s;
+  --breath-scale: 1.06;
+  top: auto;
+  right: -2.5rem;
+  bottom: 0.75rem;
+  left: auto;
+  z-index: 2;
 }
 
 .photo-frame img {
@@ -579,8 +803,14 @@ h3 {
     min-height: auto;
   }
 
-  .photo-frame {
+  .hero-portrait {
     width: min(100%, 290px);
+  }
+
+  .bubble.hero-bubble {
+    --size: 5.5rem;
+    right: -1.1rem;
+    bottom: 0.4rem;
   }
 
   .button {
@@ -595,6 +825,26 @@ h3 {
     width: 3.5rem;
     height: 3.5rem;
   }
+
+  .bubble {
+    opacity: 0.44;
+  }
+
+  .bubbles > .bubble:nth-child(2),
+  .bubbles > .bubble:nth-child(5),
+  .bubbles > .bubble:nth-child(8),
+  .bubbles > .bubble:nth-child(10) {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .bubble {
+    animation: none;
+    scale: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -607,5 +857,10 @@ h3 {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .bubble {
+    scale: 1 !important;
+    transform: none !important;
   }
 }
